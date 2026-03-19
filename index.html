@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YAMI SEKAI — Playeras DTF</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f0ead9;
+  --bg2:#e8e0cc;
+  --surface:#dfd6c0;
+  --card:#d6ccb4;
+  --border:#b8a98a;
+  --border-lt:#cfc0a0;
+  --navy:#2d1f3d;
+  --navy2:#3a2850;
+  --blue:#263f70;
+  --blue-lt:#3358a0;
+  --cream:#f0ead9;
+  --cream2:#faf4e8;
+  --text:#18150e;
+  --gray:#6e6250;
+  --lgray:#908070;
+  --rose:#d45470;
+  --rose-lt:#e8789a;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+
+/* ═══════ INTRO ═══════ */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  transition:opacity .8s ease;
+}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;}
+.intro-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(240,234,217,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,234,217,.03) 1px,transparent 1px);
+  background-size:70px 70px;
+}
+.curtain{position:absolute;top:0;width:50%;height:100%;background:var(--navy);z-index:3;transition:transform 1.1s cubic-bezier(.76,0,.24,1);}
+.curtain-l{left:0;}
+.curtain-r{right:0;}
+#intro.open .curtain-l{transform:translateX(-100%);}
+#intro.open .curtain-r{transform:translateX(100%);}
+.intro-glow{position:absolute;inset:0;z-index:1;transition:opacity .6s;}
+#intro.burst .intro-glow{background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(80,50,120,.6) 0%,transparent 70%);}
+.intro-center{
+  position:relative;z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  text-align:center;padding:0 20px;
+}
+.intro-eyebrow{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:7px;text-transform:uppercase;
+  color:rgba(240,234,217,.35);
+  opacity:0;transform:translateY(10px);transition:all .6s ease;
+}
+.intro-logo-wrap{
+  opacity:0;transform:translateY(22px) scale(.9);
+  transition:all .85s cubic-bezier(.25,.46,.45,.94);
+}
+.intro-logo-svg{width:clamp(80px,16vw,120px);object-fit:contain;filter:drop-shadow(0 0 24px rgba(212,84,112,.5));}
+.intro-brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(58px,13vw,136px);
+  letter-spacing:10px;line-height:.88;
+  opacity:0;transform:translateY(18px);
+  transition:all .85s cubic-bezier(.25,.46,.45,.94);
+  position:relative;
+}
+.intro-brand span{
+  display:block;
+  background:linear-gradient(145deg,var(--cream2) 25%,rgba(240,234,217,.5) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.intro-brand::before,.intro-brand::after{
+  content:attr(data-t);position:absolute;inset:0;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,13vw,136px);letter-spacing:10px;line-height:.88;
+  -webkit-text-fill-color:transparent;background-clip:text;-webkit-background-clip:text;opacity:0;
+}
+.intro-brand::before{background:linear-gradient(135deg,var(--rose),var(--rose-lt));}
+.intro-brand::after{background:linear-gradient(135deg,#6aa0e0,var(--blue-lt));}
+.intro-brand.fx::before{opacity:.55;animation:gx1 .2s steps(1) 3;}
+.intro-brand.fx::after{opacity:.4;animation:gx2 .2s steps(1) 3;}
+@keyframes gx1{0%,100%{clip-path:inset(0 0 92% 0);transform:translate(-4px)}33%{clip-path:inset(28% 0 52% 0);transform:translate(5px)}66%{clip-path:inset(68% 0 14% 0);transform:translate(-3px)}}
+@keyframes gx2{0%,100%{clip-path:inset(76% 0 8% 0);transform:translate(4px)}33%{clip-path:inset(18% 0 58% 0);transform:translate(-5px)}66%{clip-path:inset(52% 0 28% 0);transform:translate(3px)}}
+.intro-line{
+  width:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,234,217,.45),var(--rose),rgba(240,234,217,.45),transparent);
+  transition:width .9s cubic-bezier(.4,0,.2,1);
+}
+.intro-tagline{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:rgba(240,234,217,.4);
+  opacity:0;transition:opacity .6s;
+}
+.intro-pills{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  opacity:0;transition:opacity .5s;
+}
+.intro-pills span{
+  font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(240,234,217,.28);padding:5px 14px;
+  border:1px solid rgba(240,234,217,.1);
+}
+.intro-prog{position:absolute;bottom:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--rose),var(--blue));transition:width linear;}
+.intro-skip{
+  position:absolute;bottom:24px;right:24px;z-index:5;
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(240,234,217,.25);border:none;background:transparent;cursor:pointer;transition:color .2s;
+}
+.intro-skip:hover{color:rgba(240,234,217,.6);}
+
+/* ═══════ NAV ═══════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 52px;
+  background:rgba(240,234,217,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-lt);
+  transform:translateY(-100%);transition:transform .6s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 2px 20px rgba(26,40,64,.06);
+}
+nav.show{transform:translateY(0);}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-brand-logo{width:32px;height:32px;object-fit:contain;}
+.nav-brand-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:5px;color:var(--navy);}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+.nav-links a{font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--blue);transition:width .3s;}
+.nav-links a:hover{color:var(--navy);}
+.nav-links a:hover::after{width:100%;}
+.nav-wa{background:var(--navy)!important;color:var(--cream2)!important;padding:8px 20px!important;border-radius:2px!important;}
+.nav-wa:hover{background:var(--blue)!important;color:var(--cream2)!important;}
+.nav-wa::after{display:none!important;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:3px;}
+.burger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:.3s;}
+.burger.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.burger.on span:nth-child(2){opacity:0;}
+.burger.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* ═══════ HERO ═══════ */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:60px;
+  padding:120px 52px 80px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,var(--bg) 0%,var(--bg2) 60%,var(--surface) 100%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--border-lt) 1px,transparent 1px),linear-gradient(90deg,var(--border-lt) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,black 20%,transparent 100%);
+  opacity:.25;animation:gridDrift 30s linear infinite;
+}
+@keyframes gridDrift{from{background-position:0 0,0 0;}to{background-position:60px 60px,60px 60px;}}
+.hero-blob{position:absolute;border-radius:50%;pointer-events:none;}
+.hero-blob-1{top:-120px;right:-80px;width:650px;height:650px;background:radial-gradient(circle,rgba(26,40,64,.07) 0%,transparent 65%);animation:bpulse 8s ease-in-out infinite;}
+.hero-blob-2{bottom:-180px;left:-60px;width:450px;height:450px;background:radial-gradient(circle,rgba(212,84,112,.04) 0%,transparent 65%);}
+@keyframes bpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.hero-part{position:absolute;border-radius:50%;pointer-events:none;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{transform:translateY(110vh);opacity:0;}8%{opacity:1;}92%{opacity:.3;}100%{transform:translateY(-60px);opacity:0;}}
+
+.hero-left{position:relative;z-index:2;}
+.h-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--blue);border:1px solid var(--border);padding:7px 18px;
+  background:rgba(26,40,64,.05);margin-bottom:26px;
+  opacity:0;animation:sup .7s ease .15s both;
+}
+.h-dot{width:5px;height:5px;border-radius:50%;background:var(--rose);animation:dp 1.8s ease infinite;}
+@keyframes dp{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.5);}}
+.h-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,8vw,122px);line-height:.87;letter-spacing:3px;color:var(--navy);}
+.h-title b{
+  display:block;opacity:0;animation:sup .9s cubic-bezier(.25,.46,.45,.94) both;
+  font-weight:400;
+}
+.h-title b:nth-child(1){animation-delay:.3s;}
+.h-title b:nth-child(2){animation-delay:.45s;background:linear-gradient(135deg,var(--navy) 40%,var(--blue) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h-sub{
+  display:block;font-family:'Space Mono',monospace;font-size:clamp(7px,.9vw,10px);letter-spacing:6px;
+  color:var(--gray);margin-top:12px;opacity:0;animation:sup .7s ease .6s both;-webkit-text-fill-color:var(--gray);
+}
+.h-desc{margin-top:20px;font-size:14px;font-weight:300;color:var(--gray);max-width:390px;line-height:1.9;opacity:0;animation:sup .7s ease .75s both;}
+.h-nums{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap;opacity:0;animation:sup .7s ease .88s both;}
+.h-num{display:flex;flex-direction:column;gap:1px;}
+.h-num-val{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--navy);}
+.h-num-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--lgray);}
+.h-btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;opacity:0;animation:sup .7s ease 1s both;}
+@keyframes sup{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-right{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.hcard{
+  background:var(--card);border:1px solid var(--border-lt);overflow:hidden;
+  opacity:0;transform:translateY(34px) scale(.97);
+  transition:opacity .7s,transform .7s,box-shadow .3s;position:relative;cursor:pointer;
+}
+.hcard.vis{opacity:1;transform:translateY(0) scale(1);}
+.hcard:nth-child(2){margin-top:28px;}
+.hcard:hover{transform:translateY(-4px)!important;box-shadow:0 12px 36px rgba(26,40,64,.12);}
+.hcard-img{
+  aspect-ratio:3/4;background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,var(--surface),var(--bg2));
+}
+.hcard-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;}
+.hcard-ph-ico{font-size:28px;opacity:.18;}
+.hcard-ph-lbl{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--lgray);}
+.hcard-info{padding:12px 14px 16px;border-top:1px solid var(--border-lt);}
+.hcard-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--navy);margin-bottom:1px;}
+.hcard-price{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--blue);}
+.hcard-tag{position:absolute;top:10px;left:10px;font-size:7px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;background:var(--navy);color:var(--cream2);}
+.hcard-tag.r{background:var(--rose);}
+
+/* ═══════ BUTTONS ═══════ */
+.btn{
+  display:inline-block;text-decoration:none;cursor:pointer;border:none;
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;padding:13px 36px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .45s;}
+.btn:hover::before{transform:translateX(100%);}
+.btn-navy{
+  background:var(--navy);color:var(--cream2);
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+}
+.btn-navy:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,40,64,.2);}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+.btn-ghost:hover{background:var(--navy);color:var(--cream2);transform:translateY(-2px);}
+.btn-cream{background:var(--cream2);color:var(--navy);}
+.btn-cream:hover{background:var(--bg2);transform:translateY(-2px);}
+
+/* ═══════ TICKER ═══════ */
+.ticker{overflow:hidden;padding:12px 0;background:var(--navy);}
+.ticker-inner{display:inline-flex;animation:tick 28s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:5px;white-space:nowrap;color:rgba(240,234,217,.65);}
+.tick-item{padding:0 38px;}
+.tick-sep{color:var(--rose);opacity:.6;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ═══════ FEATURES BAND ═══════ */
+.feat-band{background:var(--navy);padding:56px 52px;display:grid;grid-template-columns:repeat(4,1fr);}
+.feat{padding:34px 26px;position:relative;overflow:hidden;transition:background .3s;border-left:1px solid rgba(240,234,217,.05);}
+.feat:first-child{border-left:none;}
+.feat::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(38,63,112,.5),transparent);opacity:0;transition:opacity .3s;}
+.feat:hover{background:var(--navy2);}
+.feat:hover::after{opacity:1;}
+.feat-ico{font-size:30px;margin-bottom:14px;display:block;transition:transform .35s;}
+.feat:hover .feat-ico{transform:scale(1.2) rotate(-6deg);}
+.feat h3{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--cream2);margin-bottom:7px;}
+.feat p{font-size:11px;color:rgba(240,234,217,.45);line-height:1.75;}
+.feat-n{position:absolute;top:12px;right:16px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(240,234,217,.08);}
+
+/* ═══════ SECTIONS ═══════ */
+section{padding:90px 52px;}
+.sec-head{margin-bottom:48px;}
+.sec-eye{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--blue);margin-bottom:11px;display:flex;align-items:center;gap:12px;}
+.sec-eye::before{content:'';width:16px;height:1px;background:var(--rose);}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5vw,68px);letter-spacing:3px;line-height:1;color:var(--navy);margin-bottom:11px;}
+.sec-desc{font-size:13px;color:var(--gray);max-width:460px;line-height:1.9;}
+
+/* ═══════ CATALOG ═══════ */
+#catalogo{background:var(--bg);}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+.fbtn{
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  padding:9px 16px;border:1.5px solid var(--border);background:transparent;color:var(--gray);cursor:pointer;transition:.25s;
+  display:inline-flex;align-items:center;gap:6px;position:relative;overflow:hidden;
+}
+.fbtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--navy),var(--blue));opacity:0;transition:opacity .25s;z-index:0;}
+.fbtn-txt{position:relative;z-index:1;}
+.fbtn-ico{font-size:12px;position:relative;z-index:1;line-height:1;}
+.fbtn.on,.fbtn:hover{border-color:var(--navy);color:var(--cream2);}
+.fbtn.on::before,.fbtn:hover::before{opacity:1;}
+.fbtn.on{box-shadow:0 4px 16px rgba(26,40,64,.22);}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+/* Modo TODOS: 2 columnas compactas */
+.pgrid.pgrid-compact{grid-template-columns:repeat(2,1fr);gap:4px;}
+.pgrid.pgrid-compact .pname{font-size:12px;letter-spacing:.5px;}
+.pgrid.pgrid-compact .pprice{font-size:17px;}
+.pgrid.pgrid-compact .psizes{font-size:9px;}
+.pgrid.pgrid-compact .pinfo{padding:8px 10px 12px;}
+/* Instrucción toca la imagen */
+.tap-hint{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:14px;
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--lgray);
+  animation:hintpulse 2.5s ease infinite;
+}
+.tap-hint-ico{font-size:16px;animation:tapbounce 1.4s ease infinite;}
+@keyframes hintpulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+@keyframes tapbounce{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+.pcard{
+  background:var(--card);position:relative;overflow:hidden;cursor:pointer;
+  border:1px solid var(--border-lt);
+  opacity:0;transform:translateY(20px);
+  transition:opacity .6s,transform .6s,box-shadow .3s;
+}
+.pcard.vis{opacity:1;transform:translateY(0);}
+.pcard:hover{transform:translateY(-6px)!important;box-shadow:0 14px 44px rgba(26,40,64,.13);z-index:2;}
+.pcard:hover .pov{opacity:1;}
+.pcard:hover .pimg-wrap{transform:scale(1.06);}
+.pimg{aspect-ratio:3/4;overflow:hidden;background:var(--surface);}
+.pimg-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .55s;background:linear-gradient(155deg,var(--surface),var(--bg2));}
+.pimg-wrap img{width:100%;height:100%;object-fit:cover;}
+.pph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.pph-ico{font-size:36px;opacity:.16;}
+.pph-lbl{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--lgray);}
+.pov{position:absolute;inset:0;background:rgba(26,40,64,.84);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;}
+.pov-btn{
+  background:var(--cream2);color:var(--navy);
+  font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:11px 24px;text-decoration:none;transform:translateY(12px);transition:.3s;white-space:nowrap;
+}
+.pcard:hover .pov-btn{transform:translateY(0);}
+.pov-btn:hover{background:var(--bg2);}
+.pinfo{padding:14px 16px 20px;border-top:1px solid var(--border-lt);}
+.pbadge{display:inline-block;font-size:7px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;margin-bottom:6px;}
+.pbadge.n{background:rgba(26,40,64,.1);color:var(--navy);border:1px solid rgba(26,40,64,.2);}
+.pbadge.h{background:rgba(212,84,112,.1);color:var(--rose);border:1px solid rgba(212,84,112,.28);}
+.pname{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:var(--navy);margin-bottom:3px;}
+.psizes{font-size:10px;color:var(--lgray);margin-bottom:8px;}
+.pprice{font-family:'Bebas Neue',sans-serif;font-size:23px;color:var(--blue);}
+
+.cat-cta{
+  margin-top:48px;padding:40px 44px;background:var(--navy);
+  display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+.cat-cta h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--cream2);margin-bottom:5px;}
+.cat-cta p{font-size:12px;color:rgba(240,234,217,.5);line-height:1.7;}
+
+/* ═══════ PERSONALIZADAS ═══════ */
+#personalizadas{background:var(--surface);}
+.cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.dtf-box{background:var(--card);border:1px solid var(--border);padding:30px;margin-bottom:26px;border-left:3px solid var(--navy);}
+.dtf-box h3{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:3px;color:var(--navy);margin-bottom:9px;}
+.dtf-box p{font-size:12px;color:var(--gray);line-height:1.85;}
+.dtf-box ul{margin-top:11px;display:flex;flex-direction:column;gap:6px;list-style:none;}
+.dtf-box li{font-size:12px;color:var(--gray);display:flex;gap:9px;}
+.dtf-box li .d{color:var(--rose);flex-shrink:0;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0;}
+.chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);padding:8px 14px;font-size:11px;color:var(--gray);transition:.25s;cursor:default;}
+.chip:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-2px);}
+.chip .ci{font-size:15px;}
+.steps{display:flex;flex-direction:column;gap:2px;}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);padding:20px 24px;border:1px solid var(--border);border-left:3px solid transparent;transition:.25s;}
+.step:hover{border-left-color:var(--navy);background:rgba(26,40,64,.03);}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--navy);line-height:1;min-width:36px;opacity:.18;}
+.step h4{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--navy);}
+.step p{font-size:11px;color:var(--gray);line-height:1.75;}
+
+/* ═══════ CÓMO PEDIR ═══════ */
+#como-pedir{background:var(--bg);}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.how-card{background:var(--card);padding:36px 24px;border:1px solid var(--border-lt);border-top:2px solid transparent;transition:.3s;position:relative;overflow:hidden;}
+.how-card:hover{border-top-color:var(--navy);background:var(--surface);}
+.how-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);transition:left .45s;}
+.how-card:hover::before{left:100%;}
+.how-n{font-family:'Bebas Neue',sans-serif;font-size:74px;color:rgba(26,40,64,.05);position:absolute;top:-5px;right:8px;line-height:1;}
+.how-ico{font-size:26px;margin-bottom:13px;display:block;transition:transform .3s;}
+.how-card:hover .how-ico{transform:scale(1.18);}
+.how-card h3{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--navy);margin-bottom:8px;}
+.how-card p{font-size:11px;color:var(--gray);line-height:1.75;}
+
+/* ═══════ CONTACTO ═══════ */
+#contacto{background:var(--surface);}
+.cont-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:52px;align-items:start;}
+.ccards{display:flex;flex-direction:column;gap:9px;}
+.ccard{display:flex;align-items:center;gap:16px;background:var(--card);padding:18px 20px;border:1px solid var(--border-lt);text-decoration:none;color:inherit;transition:.3s;border-left:2px solid transparent;}
+.ccard:hover{border-left-color:var(--navy);transform:translateX(4px);background:rgba(26,40,64,.03);}
+.ccard-ico{width:40px;height:40px;border-radius:50%;background:rgba(26,40,64,.08);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;border:1px solid var(--border);}
+.ccard-lbl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:3px;}
+.ccard-val{font-size:13px;font-weight:500;color:var(--text);}
+.wa-box{background:var(--navy);padding:48px 36px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:14px;transition:.35s;position:relative;overflow:hidden;}
+.wa-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(38,63,112,.4) 0%,transparent 60%);animation:waspin 10s linear infinite;}
+@keyframes waspin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.wa-box:hover{transform:translateY(-5px);box-shadow:0 18px 56px rgba(26,40,64,.28);}
+.wa-ico{font-size:48px;position:relative;z-index:1;animation:wafloat 3.5s ease infinite;}
+@keyframes wafloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+.wa-box h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--cream2);position:relative;z-index:1;}
+.wa-box p{font-size:12px;color:rgba(240,234,217,.5);line-height:1.75;max-width:220px;position:relative;z-index:1;}
+.wa-pill{display:inline-block;background:var(--cream2);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:11px 30px;margin-top:6px;position:relative;z-index:1;transition:.25s;}
+.wa-pill:hover{background:var(--bg2);}
+
+/* ═══════ FOOTER ═══════ */
+footer{background:var(--navy);padding:28px 52px;border-top:1px solid rgba(240,234,217,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.f-brand{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:6px;color:var(--cream2);display:flex;align-items:center;gap:10px;}
+.f-brand-svg{width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1);opacity:.85;}
+.f-loc{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;color:rgba(240,234,217,.3);}
+footer p{font-size:10px;color:rgba(240,234,217,.25);}
+
+/* ═══════ REVEAL ═══════ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s,transform .75s;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv-l{opacity:0;transform:translateX(-26px);transition:opacity .75s,transform .75s;}
+.rv-l.vis{opacity:1;transform:translateX(0);}
+.rv-r{opacity:0;transform:translateX(26px);transition:opacity .75s,transform .75s;}
+.rv-r.vis{opacity:1;transform:translateX(0);}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:1200px){.pgrid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:960px){
+  nav{padding:12px 20px;}
+  .nav-links{
+    display:none;flex-direction:column;position:absolute;top:100%;left:0;width:100%;
+    background:rgba(240,234,217,.97);backdrop-filter:blur(20px);
+    padding:22px 20px;border-top:1px solid var(--border-lt);gap:18px;
+    box-shadow:0 10px 36px rgba(26,40,64,.09);
+  }
+  .nav-links.open{display:flex;}
+  .burger{display:flex;}
+  #hero{grid-template-columns:1fr;padding:96px 24px 56px;text-align:center;gap:40px;}
+  .h-btns{justify-content:center;}
+  .h-nums{justify-content:center;}
+  .h-desc{margin-left:auto;margin-right:auto;}
+  .hero-right{max-width:380px;margin:0 auto;width:100%;}
+  section{padding:64px 24px;}
+  .feat-band{grid-template-columns:1fr 1fr;padding:36px 24px;}
+  .pgrid{grid-template-columns:repeat(3,1fr);}
+  .pname{font-size:13px;}.psizes{font-size:9px;}.pprice{font-size:18px;}.pinfo{padding:8px 10px 12px;}
+  .cust-grid,.cont-grid{grid-template-columns:1fr;gap:32px;}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .cat-cta{padding:28px 22px;}
+  footer{padding:24px 20px;}
+}
+@media(max-width:560px){
+  #hero{padding:84px 18px 44px;gap:32px;}
+  .h-title{font-size:clamp(52px,14vw,86px);}
+  section{padding:52px 18px;}
+  .feat-band{grid-template-columns:1fr;padding:28px 18px;}
+  .feat{border-left:none!important;border-top:1px solid rgba(240,234,217,.05);}
+  .feat:first-child{border-top:none;}
+  .pgrid{grid-template-columns:repeat(3,1fr);gap:2px;}
+  .pname{font-size:11px;letter-spacing:0;}.psizes{display:none;}.pprice{font-size:15px;}.pinfo{padding:6px 7px 10px;}
+  .pbadge{font-size:6px;padding:2px 5px;margin-bottom:3px;}
+  .how-grid{grid-template-columns:1fr;}
+  .cat-cta{flex-direction:column;align-items:flex-start;padding:24px 18px;}
+  footer{flex-direction:column;align-items:center;text-align:center;padding:20px 18px;gap:10px;}
+  .hcard:nth-child(2){margin-top:18px;}
+}
+@media(max-width:360px){
+  .pgrid{grid-template-columns:1fr;}
+  .hero-right{grid-template-columns:1fr;}
+  .hcard:nth-child(2){margin-top:0;}
+}
+
+/* ════ ADMIN STYLES ════ */
+.admin-btn{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;background:transparent;border:1px solid rgba(45,31,61,.2);color:var(--gray);padding:7px 14px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px;}
+.admin-btn:hover{border-color:var(--navy);color:var(--navy);}
+.admin-btn.active{border-color:var(--rose);color:var(--rose);background:rgba(212,84,112,.07);}
+.admin-dot{width:5px;height:5px;border-radius:50%;background:rgba(45,31,61,.2);transition:.3s;}
+.admin-btn.active .admin-dot{background:var(--rose);box-shadow:0 0 6px rgba(212,84,112,.6);}
+
+.admin-bar{display:none;background:var(--navy2);border-bottom:1px solid rgba(212,84,112,.25);padding:9px 52px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(212,84,112,.75);align-items:center;justify-content:space-between;position:sticky;top:0;z-index:490;}
+.admin-bar.vis{display:flex;}
+.admin-bar-left{display:flex;align-items:center;gap:16px;}
+.admin-bar-dot{width:5px;height:5px;border-radius:50%;background:var(--rose);animation:dp 1.4s infinite;}
+.admin-bar-btns{display:flex;gap:8px;}
+.abar-btn{background:none;border:1px solid rgba(240,234,217,.12);color:rgba(240,234,217,.5);font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:5px 13px;cursor:pointer;transition:.2s;}
+.abar-btn:hover{border-color:var(--cream2);color:var(--cream2);}
+.abar-btn.primary{border-color:rgba(38,63,112,.6);color:rgba(100,150,220,.9);}
+.abar-btn.primary:hover{background:rgba(38,63,112,.3);color:var(--cream2);}
+.admin-logout{background:none;border:1px solid rgba(212,84,112,.25);color:rgba(240,234,217,.35);font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:5px 13px;cursor:pointer;transition:.2s;}
+.admin-logout:hover{border-color:var(--rose);color:var(--rose);}
+
+/* Login overlay */
+.adm-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(14,11,22,.93);align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.adm-overlay.open{display:flex;}
+.adm-box{background:var(--navy2);border:1px solid rgba(240,234,217,.06);padding:52px 44px;width:340px;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+.adm-icon{font-size:34px;margin-bottom:16px;display:block;}
+.adm-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:6px;color:var(--cream2);margin-bottom:4px;}
+.adm-sub{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,217,.3);margin-bottom:26px;}
+.adm-err{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);min-height:14px;margin-bottom:10px;}
+.adm-input{width:100%;padding:13px 16px;background:rgba(240,234,217,.04);border:1px solid rgba(240,234,217,.08);color:var(--cream2);font-family:'Space Mono',monospace;font-size:14px;letter-spacing:5px;text-align:center;outline:none;transition:.25s;margin-bottom:14px;}
+.adm-input:focus{border-color:rgba(38,63,112,.7);}
+@keyframes adm-shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+.adm-shake{animation:adm-shake .35s ease;}
+.adm-submit{width:100%;padding:13px;background:var(--navy);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));color:var(--cream2);border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;transition:.25s;margin-bottom:12px;}
+.adm-submit:hover{background:var(--blue);}
+.adm-cancel{background:none;border:none;color:rgba(240,234,217,.2);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;}
+.adm-cancel:hover{color:rgba(240,234,217,.5);}
+
+/* ── PANEL LATERAL ADMIN ── */
+.apanel-overlay{display:none;position:fixed;inset:0;z-index:8000;background:rgba(14,11,22,.5);backdrop-filter:blur(4px);}
+.apanel-overlay.open{display:block;}
+.apanel{
+  position:fixed;top:0;right:-520px;width:500px;max-width:95vw;height:100vh;
+  background:var(--navy);border-left:1px solid rgba(240,234,217,.07);
+  z-index:8001;display:flex;flex-direction:column;
+  transition:right .38s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+.apanel.open{right:0;}
+
+/* Panel header */
+.apanel-header{
+  background:var(--navy2);border-bottom:1px solid rgba(240,234,217,.07);
+  padding:20px 24px 0;flex-shrink:0;
+}
+.apanel-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.apanel-brand{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:5px;color:var(--cream2);}
+.apanel-brand span{color:var(--rose);}
+.apanel-close{background:none;border:none;color:rgba(240,234,217,.3);font-size:20px;cursor:pointer;transition:.2s;line-height:1;padding:4px;}
+.apanel-close:hover{color:var(--cream2);}
+
+/* Tabs */
+.apanel-tabs{display:flex;gap:0;}
+.aptab{
+  flex:1;padding:10px 6px;text-align:center;
+  font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(240,234,217,.3);cursor:pointer;border-bottom:2px solid transparent;
+  transition:.2s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.aptab:hover{color:rgba(240,234,217,.6);}
+.aptab.on{color:var(--cream2);border-bottom-color:var(--rose);}
+
+/* Panel body */
+.apanel-body{flex:1;overflow-y:auto;padding:24px;}
+.apanel-body::-webkit-scrollbar{width:2px;}
+.apanel-body::-webkit-scrollbar-thumb{background:rgba(240,234,217,.1);}
+
+/* Tab panes */
+.atab-pane{display:none;}
+.atab-pane.on{display:block;}
+
+/* Form elements */
+.af-group{margin-bottom:16px;}
+.af-label{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,234,217,.35);margin-bottom:6px;display:block;}
+.af-input,.af-select,.af-textarea{
+  width:100%;padding:10px 13px;
+  background:rgba(240,234,217,.05);border:1px solid rgba(240,234,217,.08);
+  color:var(--cream2);font-family:'Outfit',sans-serif;font-size:13px;
+  outline:none;transition:.2s;
+}
+.af-input:focus,.af-select:focus,.af-textarea:focus{border-color:rgba(38,63,112,.8);background:rgba(240,234,217,.07);}
+.af-select option{background:var(--navy);}
+.af-textarea{resize:vertical;min-height:70px;}
+.af-hint{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;color:rgba(240,234,217,.25);margin-top:4px;min-height:14px;}
+.af-hint.match{color:rgba(80,160,100,.8);}
+.af-hint.new{color:rgba(100,140,220,.8);}
+
+/* Image drop zone */
+.af-dropzone{
+  border:2px dashed rgba(240,234,217,.12);padding:28px 16px;text-align:center;
+  cursor:pointer;transition:.3s;position:relative;overflow:hidden;
+}
+.af-dropzone:hover,.af-dropzone.drag{border-color:rgba(38,63,112,.7);background:rgba(38,63,112,.08);}
+.af-dropzone-ico{font-size:28px;display:block;margin-bottom:10px;opacity:.5;}
+.af-dropzone p{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(240,234,217,.3);}
+.af-dropzone small{font-size:10px;color:rgba(240,234,217,.18);display:block;margin-top:6px;}
+.af-preview-wrap{display:none;margin-top:14px;position:relative;}
+.af-preview-img{width:100%;max-height:200px;object-fit:contain;border:1px solid rgba(240,234,217,.08);}
+.af-preview-clear{position:absolute;top:6px;right:6px;background:rgba(14,11,22,.8);border:none;color:var(--cream2);font-size:12px;cursor:pointer;width:24px;height:24px;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.af-preview-clear:hover{background:var(--rose);}
+
+/* Buttons */
+.af-btn{
+  width:100%;padding:12px;cursor:pointer;font-family:'Outfit',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  transition:.25s;border:none;margin-top:4px;
+}
+.af-btn-primary{background:var(--blue);color:var(--cream2);}
+.af-btn-primary:hover{background:var(--blue-lt);}
+.af-btn-rose{background:var(--rose);color:var(--cream2);}
+.af-btn-rose:hover{background:var(--rose-lt);}
+.af-btn-ghost{background:transparent;color:rgba(212,84,112,.6);border:1px solid rgba(212,84,112,.2);}
+.af-btn-ghost:hover{background:rgba(212,84,112,.08);color:var(--rose);}
+.af-divider{height:1px;background:rgba(240,234,217,.06);margin:20px 0;}
+
+/* Section title inside panel */
+.af-sec{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:rgba(240,234,217,.5);margin-bottom:16px;}
+
+/* Category list in panel */
+.cat-list{display:flex;flex-direction:column;gap:4px;margin-bottom:16px;}
+.cat-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(240,234,217,.04);border:1px solid rgba(240,234,217,.07);
+  padding:10px 14px;cursor:pointer;transition:.2s;
+}
+.cat-item:hover{background:rgba(38,63,112,.15);border-color:rgba(38,63,112,.4);}
+.cat-item.selected{background:rgba(38,63,112,.25);border-color:rgba(38,63,112,.7);}
+.cat-item-name{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;color:var(--cream2);}
+.cat-item-count{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;color:rgba(240,234,217,.3);}
+
+/* Product list in panel */
+.prod-list{display:flex;flex-direction:column;gap:3px;}
+.prod-item{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(240,234,217,.04);border:1px solid rgba(240,234,217,.07);
+  padding:10px 12px;cursor:pointer;transition:.2s;
+}
+.prod-item:hover{background:rgba(240,234,217,.08);}
+.prod-thumb{width:36px;height:45px;object-fit:cover;background:rgba(240,234,217,.08);flex-shrink:0;border:1px solid rgba(240,234,217,.08);}
+.prod-thumb-ph{width:36px;height:45px;background:rgba(240,234,217,.05);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.4;}
+.prod-info{flex:1;min-width:0;}
+.prod-info-name{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;color:var(--cream2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prod-info-sub{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;color:rgba(240,234,217,.3);margin-top:2px;}
+.prod-edit-ico{font-size:13px;opacity:.3;transition:.2s;flex-shrink:0;}
+.prod-item:hover .prod-edit-ico{opacity:.8;}
+
+/* Card pencil */
+.pcard-edit{position:absolute;top:8px;right:8px;z-index:10;display:none;}
+body.is-admin .pcard-edit{display:block;}
+.pcard-edit-btn{width:28px;height:28px;border:none;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;background:rgba(26,40,64,.82);color:var(--cream2);transition:.2s;opacity:0;}
+.pcard:hover .pcard-edit-btn{opacity:1;}
+.pcard-edit-btn:hover{background:var(--rose);}
+
+/* Add product button */
+.add-prod-btn{display:none;width:100%;margin-top:18px;padding:13px;background:transparent;border:1.5px dashed rgba(240,234,217,.12);color:rgba(240,234,217,.28);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.25s;}
+body.is-admin .add-prod-btn{display:block;}
+.add-prod-btn:hover{border-color:rgba(38,63,112,.6);color:rgba(100,150,220,.9);}
+
+/* Toast */
+.atoast{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  background:var(--navy2);border:1px solid rgba(240,234,217,.1);border-left:3px solid var(--blue);
+  padding:12px 20px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cream2);
+  transform:translateY(80px);opacity:0;transition:.35s cubic-bezier(.4,0,.2,1);pointer-events:none;
+}
+.atoast.show{transform:translateY(0);opacity:1;}
+.atoast.success{border-left-color:rgba(80,160,100,.8);}
+.atoast.error{border-left-color:var(--rose);}
+
+</style>
+</head>
+<body>
+
+<!-- ════ ADMIN BAR ════ -->
+<div class="admin-bar" id="adminBar">
+  <div class="admin-bar-left">
+    <span class="admin-bar-dot"></span>
+    <span>MODO ADMIN</span>
+    <div class="admin-bar-btns">
+      <button class="abar-btn primary" onclick="openPanel('agregar')">+ Nueva playera</button>
+      <button class="abar-btn" onclick="openPanel('categorias')">Categorías</button>
+      <button class="abar-btn" onclick="openPanel('productos')">Todos los productos</button>
+    </div>
+  </div>
+  <button class="admin-logout" onclick="adminLogout()">Cerrar sesión</button>
+</div>
+
+<!-- ════ TOAST ════ -->
+<div class="atoast" id="atoast"></div>
+
+<!-- ════ LOGIN ADMIN ════ -->
+<div class="adm-overlay" id="admOverlay">
+  <div class="adm-box">
+    <span class="adm-icon">🔐</span>
+    <div class="adm-title">ADMIN</div>
+    <div class="adm-sub">Ingresa tu contraseña</div>
+    <div class="adm-err" id="admErr"></div>
+    <input class="adm-input" type="password" id="admPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitAdmin()">
+    <button class="adm-submit" onclick="submitAdmin()">ENTRAR</button>
+    <button class="adm-cancel" onclick="closeAdmLogin()">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════ PANEL LATERAL ADMIN ════ -->
+<div class="apanel-overlay" id="apanelOverlay" onclick="closePanel()"></div>
+<div class="apanel" id="apanel">
+  <div class="apanel-header">
+    <div class="apanel-header-top">
+      <div class="apanel-brand">YAMI <span>ADMIN</span></div>
+      <button class="apanel-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="apanel-tabs">
+      <button class="aptab on" data-tab="agregar" onclick="switchTab('agregar',this)">＋ Agregar</button>
+      <button class="aptab" data-tab="categorias" onclick="switchTab('categorias',this)">Categorías</button>
+      <button class="aptab" data-tab="productos" onclick="switchTab('productos',this)">Productos</button>
+    </div>
+  </div>
+
+  <div class="apanel-body">
+
+    <!-- ── TAB: AGREGAR ── -->
+    <div class="atab-pane on" id="tab-agregar">
+      <div class="af-sec">Nueva Playera</div>
+
+      <div class="af-group">
+        <label class="af-label">Imagen</label>
+        <div class="af-dropzone" id="addDropzone"
+          onclick="document.getElementById('addImgInput').click()"
+          ondragover="dzDragOver(event,'addDropzone')"
+          ondragleave="dzDragLeave('addDropzone')"
+          ondrop="dzDrop(event,'add')">
+          <span class="af-dropzone-ico">🖼️</span>
+          <p>Clic o arrastra tu imagen aquí</p>
+          <small>JPG, PNG, WEBP</small>
+        </div>
+        <div class="af-preview-wrap" id="addPreviewWrap">
+          <img class="af-preview-img" id="addPreviewImg" src="" alt="">
+          <button class="af-preview-clear" onclick="clearImg('add')">✕</button>
+        </div>
+        <input type="file" id="addImgInput" accept="image/*" style="display:none" onchange="loadImgFile(this,'add')">
+      </div>
+
+      <div class="af-group">
+        <label class="af-label">Nombre</label>
+        <input class="af-input" id="addN" type="text" placeholder="Ej: GOJO SATORU BLANCA">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Precio</label>
+        <input class="af-input" id="addP" type="text" placeholder="S/69">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Tallas</label>
+        <input class="af-input" id="addT" type="text" placeholder="XS S M L XL XXL">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Categoría</label>
+        <input class="af-input" id="addC" type="text" placeholder="Escribe o elige..." list="addCatList" autocomplete="off" oninput="catHint(this,'addCatHint')">
+        <datalist id="addCatList"></datalist>
+        <div class="af-hint" id="addCatHint"></div>
+      </div>
+      <div class="af-group">
+        <label class="af-label">Badge</label>
+        <select class="af-select" id="addB">
+          <option value="">Sin badge</option>
+          <option value="nuevo">Nuevo</option>
+          <option value="hot">🔥 Hot</option>
+        </select>
+      </div>
+      <button class="af-btn af-btn-primary" onclick="doAddProduct()">AGREGAR AL CATÁLOGO</button>
+    </div>
+
+    <!-- ── TAB: CATEGORÍAS ── -->
+    <div class="atab-pane" id="tab-categorias">
+      <div class="af-sec">Gestionar Categorías</div>
+      <div class="cat-list" id="panelCatList"></div>
+      <div class="af-divider"></div>
+      <div class="af-sec">Agregar imágenes a una categoría</div>
+      <div class="af-group">
+        <label class="af-label">Categoría destino</label>
+        <select class="af-select" id="catImgTarget"></select>
+      </div>
+      <div class="af-group">
+        <label class="af-label">Nombre del producto</label>
+        <input class="af-input" id="catProdN" type="text" placeholder="Ej: GOJO SATORU AMARILLA">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Precio</label>
+        <input class="af-input" id="catProdP" type="text" placeholder="S/69">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Tallas</label>
+        <input class="af-input" id="catProdT" type="text" placeholder="S M L XL">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Imagen</label>
+        <div class="af-dropzone" id="catDropzone"
+          onclick="document.getElementById('catImgInput').click()"
+          ondragover="dzDragOver(event,'catDropzone')"
+          ondragleave="dzDragLeave('catDropzone')"
+          ondrop="dzDrop(event,'cat')">
+          <span class="af-dropzone-ico">🖼️</span>
+          <p>Clic o arrastra tu imagen</p>
+        </div>
+        <div class="af-preview-wrap" id="catPreviewWrap">
+          <img class="af-preview-img" id="catPreviewImg" src="" alt="">
+          <button class="af-preview-clear" onclick="clearImg('cat')">✕</button>
+        </div>
+        <input type="file" id="catImgInput" accept="image/*" style="display:none" onchange="loadImgFile(this,'cat')">
+      </div>
+      <button class="af-btn af-btn-primary" onclick="doCatProduct()">AGREGAR A CATEGORÍA</button>
+    </div>
+
+    <!-- ── TAB: PRODUCTOS ── -->
+    <div class="atab-pane" id="tab-productos">
+      <div class="af-sec">Todos los Productos</div>
+      <div class="af-group">
+        <input class="af-input" id="prodSearch" type="text" placeholder="Buscar por nombre..." oninput="renderProdList()">
+      </div>
+      <div class="prod-list" id="panelProdList"></div>
+
+      <!-- Mini formulario de edición dentro del panel -->
+      <div id="editInlineWrap" style="display:none;margin-top:20px;">
+        <div class="af-divider"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div class="af-sec" style="margin:0">Editando</div>
+          <button onclick="closeInlineEdit()" style="background:none;border:none;color:rgba(240,234,217,.3);font-size:16px;cursor:pointer;">✕</button>
+        </div>
+        <div class="af-group">
+          <label class="af-label">Imagen actual</label>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+            <img id="editThumb" src="" style="width:48px;height:60px;object-fit:cover;background:rgba(240,234,217,.05);border:1px solid rgba(240,234,217,.08);" onerror="this.style.display='none'">
+            <div>
+              <button class="abar-btn" onclick="document.getElementById('editImgInput').click()">📁 Cambiar imagen</button>
+              <div style="font-family:'Space Mono',monospace;font-size:7px;color:rgba(240,234,217,.2);margin-top:4px;" id="editImgNameInline">—</div>
+            </div>
+          </div>
+          <div class="af-preview-wrap" id="editPreviewWrap">
+            <img class="af-preview-img" id="editPreviewImg" src="" alt="">
+            <button class="af-preview-clear" onclick="clearImg('edit')">✕</button>
+          </div>
+          <input type="file" id="editImgInput" accept="image/*" style="display:none" onchange="loadImgFile(this,'edit')">
+        </div>
+        <div class="af-group"><label class="af-label">Nombre</label><input class="af-input" id="editN" type="text"></div>
+        <div class="af-group"><label class="af-label">Precio</label><input class="af-input" id="editP" type="text"></div>
+        <div class="af-group"><label class="af-label">Tallas</label><input class="af-input" id="editT" type="text"></div>
+        <div class="af-group">
+          <label class="af-label">Categoría</label>
+          <input class="af-input" id="editC" type="text" list="editCatList" autocomplete="off" oninput="catHint(this,'editCatHint')">
+          <datalist id="editCatList"></datalist>
+          <div class="af-hint" id="editCatHint"></div>
+        </div>
+        <div class="af-group">
+          <label class="af-label">Badge</label>
+          <select class="af-select" id="editB">
+            <option value="">Sin badge</option>
+            <option value="nuevo">Nuevo</option>
+            <option value="hot">🔥 Hot</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="af-btn af-btn-primary" style="flex:1" onclick="doSaveEdit()">GUARDAR</button>
+          <button class="af-btn af-btn-ghost" style="width:auto;padding:12px 16px;" onclick="doDeleteProduct()">🗑</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /apanel-body -->
+</div><!-- /apanel -->
+
+<!-- ════ INTRO ════ -->
+<div id="intro">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-grid"></div>
+  <div class="intro-glow"></div>
+  <div class="curtain curtain-l"></div>
+  <div class="curtain curtain-r"></div>
+  <div class="intro-center">
+    <div class="intro-eyebrow" id="iEye">Ica, Perú</div>
+    <div class="intro-logo-wrap" id="iLogoWrap">
+      <img src="images/logo.png" class="intro-logo-svg" alt="Yami Sekai"/>
+    </div>
+    <div class="intro-brand" id="iBrand" data-t="YAMI SEKAI">
+      <span>YAMI</span>
+      <span>SEKAI</span>
+    </div>
+    <div class="intro-line" id="iBar"></div>
+    <div class="intro-tagline" id="iSub">PLAYERAS</div>
+    <div class="intro-pills" id="iPills">
+      <span>Alta Definición</span>
+      <span>Full Color</span>
+      <span>Perú 🇵🇪</span>
+    </div>
+  </div>
+  <div class="intro-prog" id="iProg"></div>
+  <button class="intro-skip" onclick="skipIntro()">SALTAR →</button>
+</div>
+
+<!-- ════ NAV ════ -->
+<nav id="mainNav">
+  <a class="nav-brand" href="#hero">
+    <img src="images/ll.png" class="nav-brand-logo" alt="Yami Sekai"/>
+    <span class="nav-brand-name">YAMI SEKAI</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#catalogo" onclick="closeMenu()">Catálogo</a></li>
+    <li><a href="#personalizadas" onclick="closeMenu()">Personalizadas</a></li>
+    <li><a href="#como-pedir" onclick="closeMenu()">Cómo Pedir</a></li>
+    <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+    <li><a href="https://wa.me/51950311912" target="_blank" class="nav-wa">WhatsApp</a></li>
+    <li><button class="admin-btn" id="adminBtn" onclick="handleAdminClick()"><span class="admin-dot"></span><span id="adminLabel">Admin</span></button></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <div class="hero-left">
+    <div class="h-badge"><span class="h-dot"></span>DTF Premium · Ica, Perú · Envíos nacionales</div>
+    <h1 class="h-title">
+      <b>YAMI</b>
+      <b>SEKAI</b>
+      <span class="h-sub">PLAYERAS</span>
+    </h1>
+    <p class="h-desc">Playeras con estampado DTF de alta definición. Colores que impactan, diseños que duran. Desde 1 unidad — enviamos a todo el Perú.</p>
+    <div class="h-nums">
+      <div class="h-num"><span class="h-num-val">DTF</span><span class="h-num-lbl">Tecnología</span></div>
+      <div class="h-num"><span class="h-num-val">1+</span><span class="h-num-lbl">Desde 1 unidad</span></div>
+      <div class="h-num"><span class="h-num-val">🇵🇪</span><span class="h-num-lbl">Perú entero</span></div>
+    </div>
+    <div class="h-btns">
+      <a href="#catalogo" class="btn btn-navy">Ver Catálogo</a>
+      <a href="#personalizadas" class="btn btn-ghost">Personalizar</a>
+    </div>
+  </div>
+
+  <div class="hero-right" id="heroCards">
+<div class="hcard">
+  <div class="hcard-tag r">MAS VENDIDA</div>
+  <div class="hcard-img">
+    <img src="images/2.png" alt="Drop Shadow Tee" style="width:100%;height:100%;object-fit:cover;"/>
+  </div>
+  <div class="hcard-info">
+    <div class="hcard-name">YUTA OKKOTSU</div>
+    <div class="hcard-price">S/69</div>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-tag r">MAS VENDIDA</div>
+  <div class="hcard-img">
+    <img src="images/12.png" alt="Drop Shadow Tee" style="width:100%;height:100%;object-fit:cover;"/>
+  </div>
+  <div class="hcard-info">
+    <div class="hcard-name">GOJO VS SUKUNA</div>
+    <div class="hcard-price">S/69</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ════ TICKER ════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="tick-item">YAMI SEKAI</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ESTAMPADO DTF</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ALTA DEFINICIÓN</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ICA — PERÚ</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ENVÍOS NACIONALES</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">FULL COLOR</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">DESDE 1 UNIDAD</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">YAMI SEKAI</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ESTAMPADO DTF</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ALTA DEFINICIÓN</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ICA — PERÚ</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">ENVÍOS NACIONALES</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">FULL COLOR</span><span class="tick-sep"> ✦ </span>
+    <span class="tick-item">DESDE 1 UNIDAD</span><span class="tick-sep"> ✦ </span>
+  </div>
+</div>
+
+<!-- ════ FEATURES ════ -->
+<div class="feat-band">
+  <div class="feat rv"><div class="feat-n">01</div><div class="feat-ico">🎨</div><h3>Full Color</h3><p>Miles de colores, sin límites de paleta ni degradados cortados.</p></div>
+  <div class="feat rv"><div class="feat-n">02</div><div class="feat-ico">💧</div><h3>Resistente</h3><p>No se despega ni agrieta. Dura tanto como la tela.</p></div>
+  <div class="feat rv"><div class="feat-n">03</div><div class="feat-ico">🔬</div><h3>Alta Definición</h3><p>Detalles nítidos y colores exactos. Tu diseño sale igual al original.</p></div>
+  <div class="feat rv"><div class="feat-n">04</div><div class="feat-ico">✅</div><h3>Desde 1 Unidad</h3><p>Sin mínimos. Algodón, polyester, blend y más.</p></div>
+</div>
+
+<!-- ════ CATÁLOGO ════ -->
+<section id="catalogo">
+  <div class="sec-head rv">
+    <div class="sec-eye">01 — Catálogo</div>
+    <h2 class="sec-title">NUESTRAS PLAYERAS</h2>
+    <p class="sec-desc">Modelos con estampado DTF listos para llevar.</p>
+  </div>
+  <div class="filters rv">
+    <button class="fbtn on" onclick="filterP('todos',this)"><span class="fbtn-ico">✦</span><span class="fbtn-txt">Todos</span></button>
+    <button class="fbtn" onclick="filterP('YUTA OKKOTSU',this)"><span class="fbtn-ico">⚔️</span><span class="fbtn-txt">YUTA OKKOTSU</span></button>
+    <button class="fbtn" onclick="filterP('KINJI HAKARI',this)"><span class="fbtn-ico">🎰</span><span class="fbtn-txt">KINJI HAKARI</span></button>
+    <button class="fbtn" onclick="filterP('SATORU GOJO',this)"><span class="fbtn-ico">👁️</span><span class="fbtn-txt">SATORU GOJO</span></button>
+    <button class="fbtn" onclick="filterP('ZENIN',this)"><span class="fbtn-ico">🌸</span><span class="fbtn-txt">ZENIN</span></button>
+    <button class="fbtn" onclick="filterP('MADARA UCHIHA',this)"><span class="fbtn-ico">🔥</span><span class="fbtn-txt">MADARA UCHIHA</span></button>
+    <button class="fbtn" onclick="filterP('SAE ITOSHI',this)"><span class="fbtn-ico">⚽</span><span class="fbtn-txt">SAE ITOSHI</span></button>
+  </div>
+  <div class="tap-hint" id="tap-hint"><span class="tap-hint-ico">👆</span> Toca la imagen para más información de esa prenda</div>
+  <div class="pgrid" id="pgrid"></div>
+  <button class="add-prod-btn" onclick="openPanel('agregar')">+ AGREGAR NUEVA PLAYERA</button>
+
+</section>
+
+<!-- ════ PERSONALIZADAS ════ -->
+<section id="personalizadas">
+  <div class="sec-head rv">
+    <div class="sec-eye">02 — Personalizadas</div>
+    <h2 class="sec-title">TU DISEÑO EN UNA PLAYERA</h2>
+    <p class="sec-desc">¿Tienes un diseño, logo o arte? Lo estampamos con calidad profesional desde 1 unidad.</p>
+  </div>
+  <div class="cust-grid">
+    <div class="rv-l">
+      <div class="dtf-box">
+        <h3>¿Por qué elegir DTF?</h3>
+        <p>La tecnología DTF (Direct To Film) es el método más avanzado del mercado:</p>
+        <ul>
+          <li><span class="d">✦</span> Colores brillantes sobre cualquier color de tela</li>
+          <li><span class="d">✦</span> Sin mínimo de colores ni de prendas</li>
+          <li><span class="d">✦</span> Ideal para logos, ilustraciones y fotografías</li>
+          <li><span class="d">✦</span> Tacto suave y flexible al usar</li>
+          <li><span class="d">✦</span> Resultados iguales desde la unidad 1 hasta la 1000</li>
+        </ul>
+      </div>
+      <a href="https://wa.me/51950311912?text=Hola!%20Quiero%20cotizar%20playeras%20personalizadas%20DTF" target="_blank" class="btn btn-navy">Cotizar por WHATSAPP</a>
+    </div>
+    <div class="steps rv-r">
+      <div class="step"><div class="step-n">1</div><div><h4>Envíanos tu diseño</h4><p>Mándanos tu imagen o logo por WhatsApp en la mejor calidad (PNG o PDF).</p></div></div>
+      <div class="step"><div class="step-n">2</div><div><h4>Elige tu prenda</h4><p>Dinos modelo, color, talla y cantidad.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div><h4>Recibe tu cotización</h4><p>Te enviamos precio, tiempo de entrega y previsualización digital.</p></div></div>
+      <div class="step"><div class="step-n">4</div><div><h4>Aprobación y producción</h4><p>Con tu OK arrancamos y te avisamos cuando esté listo.</p></div></div>
+      <div class="step"><div class="step-n">5</div><div><h4>🚀 ¡Recibe tu pedido!</h4><p>Recojo en Ica o envío a todo el Perú.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CÓMO PEDIR ════ -->
+<section id="como-pedir">
+  <div class="sec-head rv">
+    <div class="sec-eye">03 — Proceso</div>
+    <h2 class="sec-title">¿CÓMO HAGO MI PEDIDO?</h2>
+    <p class="sec-desc">Rápido y sin complicaciones. En 4 pasos tienes tu playera.</p>
+  </div>
+  <div class="how-grid rv">
+    <div class="how-card"><div class="how-n">1</div><div class="how-ico">👀</div><h3>Elige</h3><p>Revisa el catálogo y elige tu playera, talla y color favorito.</p></div>
+    <div class="how-card"><div class="how-n">2</div><div class="how-ico">💬</div><h3>Escríbenos</h3><p>Mándanos un WhatsApp con el modelo y tu talla. Confirmamos al instante.</p></div>
+    <div class="how-card"><div class="how-n">3</div><div class="how-ico">💳</div><h3>Paga</h3><p>Yape, Plin, transferencia bancaria o contra entrega en Ica.</p></div>
+    <div class="how-card"><div class="how-n">4</div><div class="how-ico">📦</div><h3>¡Recibe!</h3><p>Enviamos a todo el Perú con número de guía para trackear.</p></div>
+  </div>
+</section>
+
+<!-- ════ CONTACTO ════ -->
+<section id="contacto">
+  <div class="sec-head rv">
+    <div class="sec-eye">04 — Contacto</div>
+    <h2 class="sec-title">HABLEMOS</h2>
+    <p class="sec-desc">¿Dudas, cotizaciones o pedidos especiales? Respondemos todos los días.</p>
+  </div>
+  <div class="cont-grid">
+    <div class="ccards rv-l">
+      <a href="https://wa.me/51950311912" target="_blank" class="ccard">
+        <div class="ccard-ico">📱</div>
+        <div><div class="ccard-lbl">WhatsApp</div><div class="ccard-val">+51 950 311 912</div></div>
+      </a>
+      <a href="https://www.instagram.com/yamisekaipe/" target="_blank" class="ccard">
+        <div class="ccard-ico">📸</div>
+        <div><div class="ccard-lbl">Instagram</div><div class="ccard-val">@yamisekaipe</div></div>
+      </a>
+<a href="mailto:yamisekai.pe@gmail.com" class="ccard">
+  <div class="ccard-ico">✉️</div>
+  <div><div class="ccard-lbl">Correo</div><div class="ccard-val">yamisekai.pe@gmail.com</div></div>
+</a>
+      <div class="ccard">
+        <div class="ccard-ico">📍</div>
+        <div><div class="ccard-lbl">Ubicación</div><div class="ccard-val">Ica, Perú — Envíos nacionales 🇵🇪</div></div>
+      </div>
+    </div>
+    <a href="https://wa.me/51950311912?text=Hola%20Yami%20Sekai!%20Quiero%20hacer%20un%20pedido%20%F0%9F%94%A5" target="_blank" class="wa-box rv-r">
+      <div class="wa-ico">💬</div>
+      <h3>ESCRÍBENOS</h3>
+      <p>Atención todos los días. Cotizaciones rápidas y sin compromiso.</p>
+      <div class="wa-pill">Abrir WhatsApp</div>
+    </a>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="f-brand">
+    <img src="images/logo.png" class="f-brand-svg" alt="Yami Sekai"/>
+    YAMI SEKAI
+  </div>
+  <div class="f-loc">ICA — PERÚ 🇵🇪</div>
+  <p>© 2025 Yami Sekai — Playeras &amp; Estampados DTF</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ═══ INTRO ═══ */
+const introEl=document.getElementById('intro')
+const navEl=document.getElementById('mainNav')
+let done=false
+
+;(function canvas(){
+  const c=document.getElementById('introCanvas')
+  if(!c)return
+  const ctx=c.getContext('2d')
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  resize()
+  window.addEventListener('resize',resize)
+  const pts=Array.from({length:60},()=>({
+    x:Math.random()*c.width,y:Math.random()*c.height,
+    r:Math.random()*1.3+.3,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    a:Math.random()*.35+.07
+  }))
+  ;(function loop(){
+    ctx.clearRect(0,0,c.width,c.height)
+    pts.forEach(p=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+      ctx.fillStyle=`rgba(240,234,217,${p.a})`;ctx.fill()
+      p.x+=p.vx;p.y+=p.vy
+      if(p.x<0||p.x>c.width)p.vx*=-1
+      if(p.y<0||p.y>c.height)p.vy*=-1
+    })
+    if(!done)requestAnimationFrame(loop)
+  })()
+})()
+
+function show(el,delay){
+  if(!el)return
+  setTimeout(()=>{
+    el.style.opacity='1'
+    el.style.transform='translateY(0) scale(1)'
+  },delay)
+}
+
+function startIntro(){
+  const prog=document.getElementById('iProg')
+  if(prog){
+    prog.style.transition='width 3.8s linear'
+    setTimeout(()=>prog.style.width='100%',80)
+  }
+
+  show(document.getElementById('iEye'),300)
+  show(document.getElementById('iLogoWrap'),550)
+
+  setTimeout(()=>{
+    const b=document.getElementById('iBrand')
+    if(!b)return
+    b.style.opacity='1'
+    b.style.transform='translateY(0)'
+    setTimeout(()=>{
+      b.classList.add('fx')
+      setTimeout(()=>b.classList.remove('fx'),380)
+    },220)
+  },900)
+
+  setTimeout(()=>{
+    const el=document.getElementById('iBar')
+    if(el)el.style.width='280px'
+  },1460)
+
+  setTimeout(()=>{
+    const el=document.getElementById('iSub')
+    if(el)el.style.opacity='1'
+  },1800)
+
+  setTimeout(()=>{
+    const el=document.getElementById('iPills')
+    if(el)el.style.opacity='1'
+  },2100)
+
+  setTimeout(()=>introEl.classList.add('burst'),2400)
+  setTimeout(()=>introEl.classList.add('open'),2750)
+  setTimeout(finish,3560)
+}
+
+function finish(){
+  if(done)return
+  done=true
+
+  introEl.style.opacity='0'
+
+  setTimeout(()=>{
+    introEl.style.display='none'
+    navEl&&navEl.classList.add('show')
+
+    spawnParts()
+
+    document.querySelectorAll('.hcard').forEach((c,i)=>
+      setTimeout(()=>c.classList.add('vis'),i*170+180)
+    )
+
+  },800)
+}
+
+function skipIntro(){finish()}
+startIntro()
+
+/* ═══ HERO PARTICLES ═══ */
+function spawnParts(){
+  const h=document.getElementById('hero')
+  if(!h)return
+
+  const cols=[
+    'rgba(26,40,64,.15)',
+    'rgba(38,63,112,.13)',
+    'rgba(212,84,112,.1)'
+  ]
+
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div')
+    p.className='hero-part'
+
+    const s=Math.random()*2.5+.8
+
+    p.style.cssText=`
+      width:${s}px;
+      height:${s}px;
+      background:${cols[i%3]};
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*12+9}s;
+      animation-delay:${Math.random()*8}s;
+    `
+
+    h.appendChild(p)
+  }
+}
+
+/* ═══ NAV ═══ */
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open')
+  document.getElementById('burger').classList.toggle('on')
+}
+
+function closeMenu(){
+  document.getElementById('navLinks').classList.remove('open')
+  document.getElementById('burger').classList.remove('on')
+}
+
+let lastSc=0
+
+window.addEventListener('scroll',()=>{
+
+  const n=document.getElementById('mainNav')
+  const cur=window.scrollY
+
+  if(!n||!done)return
+
+  n.style.transform=cur>lastSc&&cur>80?'translateY(-100%)':'translateY(0)'
+
+  lastSc=cur
+
+},{passive:true})
+
+/* ═══ PRODUCTOS ═══ */
+
+const prods=[
+  {n:'YUTA OKKOTSU BLANCA', p:'S/69', t:'S M L XL',   c:'YUTA OKKOTSU',  b:'nuevo',  img:'images/2.png'},
+  {n:'SATORU GOJO BLANCA', p:'S/69', t:'M L XL XXL', c:'SATORU GOJO',b:'hot',    img:'images/7.png'},
+  {n:'KINJI HAKARI BLANCA',   p:'S/69', t:'XS S M L',   c:'KINJI HAKARI',   b:'nuevo',  img:'images/5.png'},
+  {n:'YUTA OKKOTSU CREMA',   p:'S/69', t:'S M L',      c:'YUTA OKKOTSU',  b:'',       img:'images/3.png'},
+  {n:'GOJO SATORU NEGRA', p:'S/69', t:'M L XL',     c:'SATORU GOJO',b:'hot',    img:'images/8.png'},
+  {n:'KINJI HAKARI CREMA', p:'S/69', t:'XS S M',     c:'KINJI HAKARI',   b:'',       img:'images/6.png'},
+  {n:'YUTA OKKOTSU NEGRA',p:'S/69', t:'S M L XL',   c:'YUTA OKKOTSU',  b:'',       img:'images/4.png'},
+  {n:'GOJO SATORU BLANCA',   p:'S/69', t:'M L XL',     c:'SATORU GOJO',b:'nuevo',  img:'images/9.png'},
+  {n:'SATORU VS SUKUNA BLANCA',   p:'S/69', t:'M L XL',     c:'SATORU GOJO',b:'nuevo',  img:'images/10.png'},
+  {n:'SATORU VS SUKUNA NEGRA',   p:'S/69', t:'M L XL',     c:'SATORU GOJO',b:'nuevo',  img:'images/11.png'},
+  {n:'SATORU VS SUKUNA CREMA',   p:'S/69', t:'M L XL',     c:'SATORU GOJO',b:'nuevo',  img:'images/12.png'},
+  {n:'ZENIN BLANCA',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/13.png'},
+  {n:'ZENIN NEGRA',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/14.png'},
+  {n:'ZENIN CREMA',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/15.png'},
+  {n:'ZENIN GRIS',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/16.png'},
+  {n:'ZENIN MAKIZENM BLANCA',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/17.png'},
+  {n:'ZENIN MAKIZENM NEGRA',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/18.png'},
+  {n:'ZENIN MAKIZENM CREMA',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/19.png'},
+  {n:'ZENIN MAKIZENM GRIS',   p:'S/69', t:'M L XL',     c:'ZENIN',b:'nuevo',  img:'images/20.png'},
+  {n:'MADARA UCHIHA NEGRA',   p:'S/69', t:'M L XL',     c:'MADARA UCHIHA',b:'nuevo',  img:'images/21.png'},
+  {n:'MADARA UCHIHA GRIS',   p:'S/69', t:'M L XL',     c:'MADARA UCHIHA',b:'nuevo',  img:'images/22.png'},
+  {n:'MADARA UCHIHA GRIS 2',   p:'S/69', t:'M L XL',     c:'MADARA UCHIHA',b:'nuevo',  img:'images/23.png'},
+  {n:'SAE ITOSHI BLANCA',   p:'S/69', t:'M L XL',     c:'SAE ITOSHI',b:'nuevo',  img:'images/24.png'},
+  {n:'SAE ITOSHI CREMA',   p:'S/69', t:'M L XL',     c:'SAE ITOSHI',b:'nuevo',  img:'images/25.png'},
+]
+
+function renderProds(list, compact){
+  const g=document.getElementById('pgrid')
+  if(!g)return
+  g.innerHTML=''
+
+  // modo compact = "Todos": 2 columnas pequeñas
+  if(compact){
+    g.classList.add('pgrid-compact')
+  } else {
+    g.classList.remove('pgrid-compact')
+  }
+
+  // instrucción "toca la imagen"
+  const hint=document.getElementById('tap-hint')
+  if(hint) hint.style.display = compact ? 'flex' : 'none'
+
+  list.forEach((p,i)=>{
+    const bd=p.b?`<div class="pbadge ${p.b==='nuevo'?'n':'h'}">${p.b==='nuevo'?'Nuevo':'🔥 Hot'}</div>`:''
+    g.innerHTML+=`
+    <div class="pcard" style="transition-delay:${i*50}ms">
+      <div class="pcard-edit">
+        <button class="pcard-edit-btn" title="Editar" onclick="openEditModal(${prods.indexOf(p)},event)">✏️</button>
+      </div>
+      <div class="pimg">
+        <div class="pimg-wrap">
+          ${p.img
+            ? `<img src="${p.img}" alt="${p.n}" style="width:100%;height:100%;object-fit:cover;"/>`
+            : `<div class="pph"><div class="pph-ico">👕</div><span class="pph-lbl">Agrega tu foto</span></div>`
+          }
+        </div>
+      </div>
+      <div class="pov">
+        <a class="pov-btn"
+        href="https://wa.me/51950311912?text=Hola!%20Me%20interesa%20${encodeURIComponent(p.n)}"
+        target="_blank">Pedir por WA</a>
+      </div>
+      <div class="pinfo">
+        ${bd}
+        <div class="pname">${p.n}</div>
+        <div class="psizes">Tallas: ${p.t}</div>
+        <div class="pprice">${p.p}</div>
+      </div>
+    </div>`
+  })
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.pcard').forEach(e=>obs.observe(e))
+  })
+}
+
+function filterP(cat,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'))
+  btn.classList.add('on')
+  const isTodos = cat==='todos'
+  const l=
+    isTodos?prods:
+    cat==='nuevo'?prods.filter(p=>p.b==='nuevo'):
+    prods.filter(p=>p.c===cat)
+  renderProds(l, isTodos)
+}
+
+renderProds(prods, true)
+/* ═══ SCROLL REVEAL ═══ */
+
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis')
+      obs.unobserve(e.target)
+    }
+  })
+},{threshold:.12})
+
+document.querySelectorAll('.rv,.rv-l,.rv-r,.feat,.hcard').forEach(e=>obs.observe(e))
+
+/* ═══════════════════════════════
+   SISTEMA ADMIN
+   Contraseña: yamisekai2025
+═══════════════════════════════ */
+
+const ADMIN_PASS = 'yamisekai2025'   // ← cambia aquí
+let isAdmin = false
+
+/* ── Login ── */
+function handleAdminClick(){
+  if(isAdmin){ adminLogout(); return }
+  document.getElementById('admOverlay').classList.add('open')
+  document.getElementById('admPass').value=''
+  document.getElementById('admErr').textContent=''
+  setTimeout(()=>document.getElementById('admPass').focus(),120)
+}
+function submitAdmin(){
+  const v=document.getElementById('admPass').value
+  if(v===ADMIN_PASS){
+    isAdmin=true
+    document.getElementById('admOverlay').classList.remove('open')
+    applyAdminMode()
+  } else {
+    const inp=document.getElementById('admPass')
+    document.getElementById('admErr').textContent='Contraseña incorrecta'
+    inp.classList.add('adm-shake')
+    inp.value=''
+    setTimeout(()=>{ inp.classList.remove('adm-shake'); inp.focus() },500)
+  }
+}
+function closeAdmLogin(){ document.getElementById('admOverlay').classList.remove('open') }
+function adminLogout(){ isAdmin=false; applyAdminMode(); closePanel() }
+
+function applyAdminMode(){
+  const btn=document.getElementById('adminBtn')
+  const bar=document.getElementById('adminBar')
+  const lbl=document.getElementById('adminLabel')
+  if(isAdmin){
+    btn.classList.add('active'); lbl.textContent='Admin ✓'
+    bar.classList.add('vis'); document.body.classList.add('is-admin')
+  } else {
+    btn.classList.remove('active'); lbl.textContent='Admin'
+    bar.classList.remove('vis'); document.body.classList.remove('is-admin')
+  }
+  reRender()
+}
+
+function reRender(){
+  const l = currentFilter==='todos' ? prods
+    : currentFilter==='nuevo' ? prods.filter(p=>p.b==='nuevo')
+    : prods.filter(p=>p.c===currentFilter)
+  renderProds(l, currentFilter==='todos'||!currentFilter)
+}
+
+/* ── Panel ── */
+function openPanel(tab){
+  if(!isAdmin) return
+  document.getElementById('apanelOverlay').classList.add('open')
+  document.getElementById('apanel').classList.add('open')
+  switchTab(tab)
+  buildCatSuggestions()
+  if(tab==='categorias') renderCatPanel()
+  if(tab==='productos') renderProdList()
+}
+function closePanel(){
+  document.getElementById('apanelOverlay').classList.remove('open')
+  document.getElementById('apanel').classList.remove('open')
+  closeInlineEdit()
+}
+function switchTab(tab, btn){
+  document.querySelectorAll('.aptab').forEach(b=>b.classList.remove('on'))
+  document.querySelectorAll('.atab-pane').forEach(p=>p.classList.remove('on'))
+  const activeBtn = btn || document.querySelector('.aptab[data-tab="'+tab+'"]')
+  if(activeBtn) activeBtn.classList.add('on')
+  const pane = document.getElementById('tab-'+tab)
+  if(pane) pane.classList.add('on')
+  if(tab==='categorias') renderCatPanel()
+  if(tab==='productos') renderProdList()
+}
+
+/* ── Toast ── */
+function toast(msg, type){
+  type=type||'success'
+  const t=document.getElementById('atoast')
+  t.textContent=msg; t.className='atoast '+type
+  setTimeout(()=>t.classList.add('show'),10)
+  setTimeout(()=>t.classList.remove('show'),2800)
+}
+
+/* ── Categorías inteligentes ── */
+function buildCatSuggestions(){
+  const cats=getUniqueCats()
+  ;['addCatList','editCatList'].forEach(function(id){
+    const dl=document.getElementById(id)
+    if(dl) dl.innerHTML=cats.map(c=>'<option value="'+c+'">').join('')
+  })
+  const sel=document.getElementById('catImgTarget')
+  if(sel){ sel.innerHTML=cats.map(c=>'<option value="'+c+'">'+c+'</option>').join('') }
+}
+function getUniqueCats(){ return [...new Set(prods.map(p=>p.c).filter(Boolean))] }
+
+function catHint(inp, hintId){
+  const val=inp.value.trim()
+  const hint=document.getElementById(hintId)
+  if(!hint) return
+  const cats=getUniqueCats()
+  const match=cats.find(c=>c.toLowerCase()===val.toLowerCase())
+  if(match){
+    hint.textContent='✓ Categoría existente: '+match
+    hint.className='af-hint match'
+    inp.value=match
+  } else if(val){
+    hint.textContent='+ Nueva categoría: '+val.toUpperCase()
+    hint.className='af-hint new'
+  } else {
+    hint.textContent=''; hint.className='af-hint'
+  }
+}
+
+/* ── Imágenes ── */
+var imgData={add:null, cat:null, edit:null}
+
+function loadImgFile(input, key){
+  const file=input.files[0]
+  if(!file) return
+  const reader=new FileReader()
+  reader.onload=function(ev){
+    imgData[key]=ev.target.result
+    showPreview(key, ev.target.result, file.name)
+  }
+  reader.readAsDataURL(file)
+}
+function showPreview(key, src, name){
+  if(key==='add'){
+    document.getElementById('addPreviewImg').src=src
+    document.getElementById('addPreviewWrap').style.display='block'
+    document.getElementById('addDropzone').style.display='none'
+  } else if(key==='cat'){
+    document.getElementById('catPreviewImg').src=src
+    document.getElementById('catPreviewWrap').style.display='block'
+    document.getElementById('catDropzone').style.display='none'
+  } else if(key==='edit'){
+    document.getElementById('editPreviewImg').src=src
+    document.getElementById('editPreviewWrap').style.display='block'
+    document.getElementById('editImgNameInline').textContent=name||'nueva imagen'
+  }
+}
+function clearImg(key){
+  imgData[key]=null
+  if(key==='add'){
+    document.getElementById('addPreviewWrap').style.display='none'
+    document.getElementById('addDropzone').style.display='block'
+    document.getElementById('addImgInput').value=''
+  } else if(key==='cat'){
+    document.getElementById('catPreviewWrap').style.display='none'
+    document.getElementById('catDropzone').style.display='block'
+    document.getElementById('catImgInput').value=''
+  } else if(key==='edit'){
+    document.getElementById('editPreviewWrap').style.display='none'
+    document.getElementById('editImgInput').value=''
+  }
+}
+
+function dzDragOver(e, id){ e.preventDefault(); document.getElementById(id).classList.add('drag') }
+function dzDragLeave(id){ document.getElementById(id).classList.remove('drag') }
+function dzDrop(e, key){
+  e.preventDefault()
+  var id = key==='add'?'addDropzone':'catDropzone'
+  document.getElementById(id).classList.remove('drag')
+  var file=e.dataTransfer.files[0]
+  if(!file||!file.type.startsWith('image/')) return
+  var reader=new FileReader()
+  reader.onload=function(ev){ imgData[key]=ev.target.result; showPreview(key,ev.target.result,file.name) }
+  reader.readAsDataURL(file)
+}
+
+/* ── Tab Agregar: nuevo producto ── */
+function doAddProduct(){
+  var n=document.getElementById('addN').value.trim()
+  if(!n){ toast('Escribe un nombre','error'); return }
+  var c=document.getElementById('addC').value.trim().toUpperCase()||'SIN CATEGORÍA'
+  prods.push({
+    n:n,
+    p:document.getElementById('addP').value.trim()||'S/69',
+    t:document.getElementById('addT').value.trim()||'S M L XL',
+    c:c,
+    b:document.getElementById('addB').value,
+    img:imgData.add||''
+  })
+  reRender(); buildCatSuggestions()
+  toast('✓ '+n+' agregada al catálogo')
+  document.getElementById('addN').value=''
+  document.getElementById('addP').value='S/69'
+  document.getElementById('addT').value='S M L XL'
+  document.getElementById('addC').value=''
+  document.getElementById('addB').value=''
+  clearImg('add')
+}
+
+/* ── Tab Categorías: agregar a categoría existente ── */
+function doCatProduct(){
+  var cat=document.getElementById('catImgTarget').value
+  var n=document.getElementById('catProdN').value.trim()
+  if(!cat){ toast('Elige una categoría','error'); return }
+  if(!n){ toast('Escribe un nombre','error'); return }
+  prods.push({
+    n:n,
+    p:document.getElementById('catProdP').value.trim()||'S/69',
+    t:document.getElementById('catProdT').value.trim()||'S M L XL',
+    c:cat, b:'nuevo', img:imgData.cat||''
+  })
+  reRender(); renderCatPanel()
+  toast('✓ Agregado a '+cat)
+  document.getElementById('catProdN').value=''
+  document.getElementById('catProdP').value=''
+  document.getElementById('catProdT').value=''
+  clearImg('cat')
+}
+
+/* ── Panel Categorías ── */
+function renderCatPanel(){
+  buildCatSuggestions()
+  var cats=getUniqueCats()
+  var list=document.getElementById('panelCatList')
+  if(!list) return
+  list.innerHTML=cats.map(function(c){
+    var count=prods.filter(p=>p.c===c).length
+    return '<div class="cat-item" onclick="jumpToCat(\''+c+'\')"><span class="cat-item-name">'+c+'</span><span class="cat-item-count">'+count+' producto'+(count!==1?'s':'')+'</span></div>'
+  }).join('')
+}
+function jumpToCat(cat){
+  closePanel()
+  document.querySelectorAll('.fbtn').forEach(function(b){
+    if(b.textContent.trim().replace(/^.*\s/,'')===cat || b.textContent.trim().includes(cat)){
+      b.click()
+    }
+  })
+  setTimeout(()=>document.getElementById('catalogo').scrollIntoView({behavior:'smooth'}),100)
+}
+
+/* ── Panel Productos ── */
+var editingIdx=-1
+function renderProdList(){
+  var q=(document.getElementById('prodSearch')&&document.getElementById('prodSearch').value||'').toLowerCase()
+  var list=document.getElementById('panelProdList')
+  if(!list) return
+  var filtered=prods.map(function(p,i){return Object.assign({},p,{_i:i})}).filter(function(p){return p.n.toLowerCase().includes(q)})
+  list.innerHTML=filtered.map(function(p){
+    return '<div class="prod-item" onclick="openInlineEdit('+p._i+')">'
+      +(p.img?'<img class="prod-thumb" src="'+p.img+'" onerror="this.style.display=\'none\'">':'<div class="prod-thumb-ph">👕</div>')
+      +'<div class="prod-info"><div class="prod-info-name">'+p.n+'</div>'
+      +'<div class="prod-info-sub">'+p.c+' · '+p.p+' · '+p.t+'</div></div>'
+      +'<span class="prod-edit-ico">✏️</span></div>'
+  }).join('')
+}
+
+function openInlineEdit(idx){
+  editingIdx=idx
+  var p=prods[idx]
+  document.getElementById('editN').value=p.n
+  document.getElementById('editP').value=p.p
+  document.getElementById('editT').value=p.t
+  document.getElementById('editC').value=p.c
+  document.getElementById('editB').value=p.b||''
+  var thumb=document.getElementById('editThumb')
+  if(p.img){ thumb.src=p.img; thumb.style.display='block' }
+  else { thumb.style.display='none' }
+  document.getElementById('editImgNameInline').textContent='imagen actual'
+  document.getElementById('editPreviewWrap').style.display='none'
+  document.getElementById('editCatHint').textContent=''
+  imgData.edit=null
+  buildCatSuggestions()
+  var wrap=document.getElementById('editInlineWrap')
+  wrap.style.display='block'
+  setTimeout(()=>wrap.scrollIntoView({behavior:'smooth',block:'nearest'}),50)
+}
+function closeInlineEdit(){
+  editingIdx=-1
+  document.getElementById('editInlineWrap').style.display='none'
+}
+function doSaveEdit(){
+  if(editingIdx<0) return
+  var orig=prods[editingIdx]
+  prods[editingIdx]={
+    n:document.getElementById('editN').value.trim()||orig.n,
+    p:document.getElementById('editP').value.trim()||orig.p,
+    t:document.getElementById('editT').value.trim()||orig.t,
+    c:document.getElementById('editC').value.trim().toUpperCase()||orig.c,
+    b:document.getElementById('editB').value,
+    img:imgData.edit||orig.img
+  }
+  reRender(); renderProdList(); closeInlineEdit()
+  toast('✓ Guardado'); buildCatSuggestions()
+}
+function doDeleteProduct(){
+  if(editingIdx<0) return
+  var name=prods[editingIdx].n
+  if(!confirm('¿Eliminar "'+name+'"?')) return
+  prods.splice(editingIdx,1)
+  reRender(); renderProdList(); closeInlineEdit()
+  toast('Eliminado: '+name)
+}
+
+/* Card ✏️ abre panel en tab productos */
+function openEditModal(idx, e){
+  if(e) e.stopPropagation()
+  if(!isAdmin) return
+  openPanel('productos')
+  setTimeout(()=>openInlineEdit(idx),120)
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ closeAdmLogin(); closePanel() }
+})
+</script>
+</body>
+</html>
